@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Simple Kanban Board</title>
+    <link rel="stylesheet" href="/static/css/style.css" />
+  </head>
+  <body>
+    <div class="page">
+      <header class="header">
+        <div>
+          <h1>Simple Kanban Board</h1>
+          <p class="subtitle">Personal task management — drag cards between columns</p>
+        </div>
+        <button type="button" class="btn btn-primary" id="add-task-btn">
+          Add task
+        </button>
+      </header>
+
+      <main class="board" id="board">
+        <section class="column" data-status="todo">
+          <div class="column-header">
+            <h2>To Do</h2>
+            <span class="count" data-count-for="todo">0</span>
+          </div>
+          <div class="column-body" data-drop-zone="todo"></div>
+        </section>
+
+        <section class="column" data-status="in_progress">
+          <div class="column-header">
+            <h2>In Progress</h2>
+            <span class="count" data-count-for="in_progress">0</span>
+          </div>
+          <div class="column-body" data-drop-zone="in_progress"></div>
+        </section>
+
+        <section class="column" data-status="done">
+          <div class="column-header">
+            <h2>Done</h2>
+            <span class="count" data-count-for="done">0</span>
+          </div>
+          <div class="column-body" data-drop-zone="done"></div>
+        </section>
+      </main>
+    </div>
+
+    <dialog class="modal" id="task-modal">
+      <form method="dialog" id="task-form" class="modal-form">
+        <h2 id="modal-title">Add task</h2>
+        <input type="hidden" id="task-id" />
+
+        <label for="task-title">Title</label>
+        <input
+          type="text"
+          id="task-title"
+          name="title"
+          required
+          maxlength="255"
+          autocomplete="off"
+        />
+
+        <label for="task-description">Description</label>
+        <textarea
+          id="task-description"
+          name="description"
+          rows="4"
+          placeholder="Optional details"
+        ></textarea>
+
+        <label for="task-status">Status</label>
+        <select id="task-status" name="status">
+          <option value="todo">To Do</option>
+          <option value="in_progress">In Progress</option>
+          <option value="done">Done</option>
+        </select>
+
+        <p class="form-error" id="form-error" hidden></p>
+
+        <div class="modal-actions">
+          <button type="button" class="btn btn-ghost" id="cancel-btn">Cancel</button>
+          <button type="submit" class="btn btn-primary" id="save-btn">Save</button>
+        </div>
+      </form>
+    </dialog>
+
+    <script src="/static/js/board.js" defer></script>
+  </body>
+</html>
